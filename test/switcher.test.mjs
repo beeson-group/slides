@@ -58,6 +58,20 @@ test('the new light view is clipped from the start of a flip to light', { timeou
   assert.match(await page.evaluate(clipAtReady), /^circle\(0px/);
 });
 
+test('a light deck keeps its colors where the browser darkens web pages, and names dark in its color-scheme meta, without which an extension such as Dark Mode for Edge darkens it', { timeout: 60000 }, async (t) => {
+  const browser = await launch();
+  t.after(() => browser.close());
+  const page = await browser.newPage({ width: 320, height: 180 });
+  await page.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: 'dark' }] });
+  await page.send('Emulation.setAutoDarkModeOverride', { enabled: true });
+  await page.goto(deckUrl('test-deck.html', 'theme=light'));
+  await page.waitFor(deckSettled);
+  const { width, channels, px } = decodePng(await page.screenshot());
+  const k = (170 * width + 8) * channels;
+  assert.ok(px[k] > 200 && px[k + 1] > 200 && px[k + 2] > 200, `the light background is painted rgb(${px[k]}, ${px[k + 1]}, ${px[k + 2]})`);
+  assert.equal(await page.evaluate(`document.querySelector('meta[name="color-scheme"]')?.content ?? ''`), 'light dark');
+});
+
 test('a viewer with data-keep-theme keeps its theme through a flip of the mode', { timeout: 60000 }, async (t) => {
   const browser = await launch();
   t.after(() => browser.close());
