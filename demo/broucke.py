@@ -7,7 +7,7 @@ import sys
 
 import numpy as np
 import pytycho as ty
-from pytycho._evaluate import Context, FrameTree
+from pytycho._frames import Context, FrameTree
 from pytycho._thin import _segment_distance
 
 TYCHO = pathlib.Path(os.environ.get("TYCHO", pathlib.Path(__file__).resolve().parents[2] / "tycho"))
