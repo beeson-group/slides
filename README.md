@@ -23,7 +23,7 @@ PRE-RELEASE: The template is currently still in beta. View the most up to date v
 2. In the new repository, go to Settings > Pages and set Source to 'GitHub Actions'. You only do this once. From then on, every push to `main` deploys your slides.
 3. (Optional) Modify `README.md` of the new repository with information about your talk, overwriting the text you are reading right now.
 4. Clone the new repository, and double-click the launcher for your system: `run-macos.command`, `run-windows.cmd`, or `run-linux.sh` (you need [Node.js](https://nodejs.org/) 20 or later). The first run downloads the theme into `theme/`, `brand/`, and `styles/`, and then opens the editor. After that, editing works offline.
-5. To create and edit your slides without the launcher, open `index.html` (at the root of this repository) in your favorite browser. Then, press the `e` key on your keyboard. This will enter editor mode.
+5. Once the theme is downloaded, you can also create and edit your slides without the launcher: open `index.html` (at the root of this repository) in your favorite browser. Then, press the `e` key on your keyboard. This will enter editor mode.
 (This appends the text `?edit` to your browser tab's URL bar, e.g. `https://{owner}.github.io/talk-{name-of-your-talk}?edit`. You can reach the editor by typing this out manually too).
 6. When you are happy, click on the save button, which overwrites your repository's local `index.html`. We also support exports to PDF (File > Export To > PDF… while in editor mode).
 
