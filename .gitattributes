@@ -1,3 +1,2 @@
 * text=auto eol=lf
-theme/** -text
-Edit.cmd text eol=crlf
+run-windows.cmd text eol=crlf
