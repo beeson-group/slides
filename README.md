@@ -31,7 +31,7 @@ Want to work on the same deck with others, at the same time? Double-click the la
 
 ## Updating the theme
 
-Your talk keeps the version of the theme it was made with, written as `themeVersion` in `project.json`, so a new release never changes your slides by surprise. To update, change `themeVersion` to the new version and double-click the launcher again. The theme is downloaded from the releases of [beeson-group/tycho](https://github.com/beeson-group/tycho/releases), and its reference is in `theme/REFERENCE.md`.
+Your talk keeps the version of the theme it was made with, written as `themeVersion` in `project.json`, so a new release never changes your slides by surprise. To update, change `themeVersion` to the new version and double-click the launcher again. The folders `theme/` and `brand/` are replaced at each update, so keep your own files out of them. The theme is downloaded from the releases of [beeson-group/tycho](https://github.com/beeson-group/tycho/releases), and its reference is in `theme/REFERENCE.md`.
 
 ## Editing with agents
 
