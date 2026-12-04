@@ -1,6 +1,6 @@
 # AGENTS.md
 
-This repository is either slides or a talk made from it. slides is the Beeson group's template for talks as HTML slides on reveal.js. Talks are made from it with the GitHub button "Use this template". The deck is `index.html`: the demo deck in the template, and the talk in a talk. It is drawn by the theme in `theme/`. It is edited in the browser with the editor, which is opened with the URL parameter `edit`.
+This repository is either the template of Tycho Talk or a talk made from it. The template is the Beeson group's starting point for talks as HTML slides on reveal.js. Talks are made from it with the GitHub button "Use this template". The deck is `index.html`: the demo deck in the template, and the talk in a talk. It is drawn by the theme in `theme/`, which is downloaded by the launcher of the talk. It is edited in the browser with the editor, which is opened with the URL parameter `edit`.
 
 <!-- shared:begin -->
 ## Hard invariants
@@ -11,7 +11,7 @@ Hard invariants are never traded away for other goals. When a change would break
 2. Great performance on slow machines is always an objective.
 3. The best part is no part. Complexity is never favored when a simpler solution exists.
 <!-- shared:end -->
-4. Talks work without a toolchain. A talk needs only Node.js 20 or later. Its launcher downloads the theme of the version named in `project.json` from a release of TyCHO into `theme/`, which is not committed.
+4. Talks work without a toolchain. To be edited and shown, a talk needs only Node.js 20 or later. Its launcher downloads the theme of the version named in `project.json` from a release of TyCHO into `theme/`, which is not committed.
 5. Decks do not fetch anything at show time. Everything they load is vendored under `theme/vendor/` with its license.
 6. Editor saves keep every byte of `index.html` outside the edited text elements.
 7. Nothing in this repository is derived from DyLAN code.
@@ -20,30 +20,29 @@ Hard invariants are never traded away for other goals. When a change would break
 ## Writing a talk
 
 - Write the talk over the demo deck in `index.html`. Keep `theme/` and `brand/` next to it. `index.html` is the deck that `npm run check`, `npm run pdf`, and `npm run pptx` read by default.
-- Read the section of `REFERENCE.md` on an element before you write one. Every class and attribute of the theme is described there.
+- Read the section of `theme/REFERENCE.md` on an element before you write one. Every class and attribute of the theme is described there.
 - Use one `h2` per slide, and an `h1` on title slides. Keep lines of text columns under 66 characters.
 - Design the complete slide first. Assign its steps afterward.
-- Write content that replaces other content in the same place, e.g. the next form of an equation, as a stack, described under Stacks in `REFERENCE.md`. Give it one child `div` per form, and make each child but the first a fragment with a `data-fragment-index`, in increasing steps. Do not write `current-visible`, `fade-out`, or `fade-in-then-out` on elements replaced in place.
+- Write content that replaces other content in the same place, e.g. the next form of an equation, as a stack, described under Stacks in `theme/REFERENCE.md`. Give it one child `div` per form, and make each child but the first a fragment with a `data-fragment-index`, in increasing steps. Do not write `current-visible`, `fade-out`, or `fade-in-then-out` on elements replaced in place.
 - Take every color from a tone of the theme. Do not add title bars, rules under headings, all-caps labels, or eyebrows. None of them is part of the theme.
 - Set widths in px in a `style` only on headings, paragraphs, lists, `math` divs, captions, and cells in the top row of tables. Images, QR codes, TyCHO viewers, shapes, and backdrops may take widths as well.
 - Set heights in px in a `style` only on shapes, backdrops, table rows, and images, videos, or TyCHO viewers that have a width.
 - Give figures a version for each mode with `for-dark` and `for-light`, or the class `white-figure` or `invert`. Otherwise a figure may be visible in one mode only.
-- Put a PDF on a slide as a PDF figure, described under Figures in `REFERENCE.md`, rather than converting it by hand. Run `npm run tex` after you add or change one, and commit its renders.
+- Put a PDF on a slide as a PDF figure, described under Figures in `theme/REFERENCE.md`, rather than converting it by hand. Run `npm run tex` after you add or change one, and commit its renders.
 - Write each TikZ figure as a lone `tikzpicture` in `figures/name.tex`, with the colors of `styles/beeson-tikz.sty`. `npm run tex` compiles it into `figures/name.js` with a TeX that has `latex` and `dvisvgm`. While the edit command runs, it compiles the figure by itself after each change. Commit this output.
 - Write math macros used on more than one slide into `preamble.tex`. Write papers cited on slides into `references.bib`. Run `npm run tex` after you change either file.
 - Put the speaker notes of a slide in an `aside.notes`. Write there only what the speaker needs and the slide does not show, i.e. numbers, answers to likely questions, and lines to say, in at most 40 words. Never retell the slide step by step. Move text cut from a slide into its notes only within this rule, and list the rest in your hand-over.
 - Write an element that is shown at several steps once, and change it in place, e.g. with `data-highlight`. Copies for each step are faded into each other, hence the element is seen to flicker, and to jump when the copies differ in width.
 - Leave each heading where the theme puts it. Do not give a slide its own top padding, and fit the content under the heading instead.
 - Reuse the symbols of the deck and of its main paper, and do not coin notation.
-- `npm run check` fails on speaker notes of more than 40 words, and on a heading off the place of the headings of the other slides of its layout. It fails as well on an element that is copied or moved between two steps of a slide. Mark an exception on a slide only with `data-allow`, described under Tooling in `REFERENCE.md`.
+- `npm run check` fails on speaker notes of more than 40 words, and on a heading off the place of the headings of the other slides of its layout. It fails as well on an element that is copied or moved between two steps of a slide. Mark an exception on a slide only with `data-allow`, described under Tooling in `theme/REFERENCE.md`.
 - Do not write `data-moves-on`. It is set by the theme when the deck is started.
 - Someone may have the deck open in the editor while you change `index.html`. The editor then loads your change. At the next save, the unsaved edits of this person are merged into it.
-- When you copy a newer `theme/` into a talk, convert every class and attribute listed under "Avoid" in `GLOSSARY.md` to its new name. The theme reads only the new names. Copy `scripts/` and `src/` of the same version with it, as listed under Tooling in `REFERENCE.md`, then run `npm run tex`. When the version of TyCHO changes, write each TyCHO scene again, as described under Figures in `REFERENCE.md`.
+- To move a talk to a newer theme, set `themeVersion` in `project.json` to the new version and run `npm run tex`. The theme of this version is then downloaded with its tooling. Convert every class and attribute listed under "Avoid" in the glossary to its new name. The theme reads only the new names. When the version of TyCHO changes, write each TyCHO scene again, as described under Figures in `theme/REFERENCE.md`.
 
 ## Commands
 
 ```sh
-npm ci && npm run vendor && npm run build   # the dependencies, theme/vendor/, and the bundles of theme/
 npm run tex                                 # tex.js, from preamble.tex and references.bib next to index.html, and the TikZ and PDF figures
 npm run edit                                # the editor in a session, in which several people edit the deck at once
 npm run check                               # screenshots of every slide in both modes into check/, and the problems of the page
@@ -53,9 +52,9 @@ npm run pptx                                # slides.pptx, one click per step, w
 npm run pptx -- --still                     # the same file without recordings, for a browser without an H.264 encoder
 ```
 
-In a talk, `npm run pdf` and `npm run pptx` need only Node.js and Chrome, not `npm ci`. `npm run check` and `npm run tex` need Node.js 22.18 or later, as described under Tooling in `REFERENCE.md`. `npm run edit` needs only Node.js 20 or later.
+In a talk, `npm run pdf` and `npm run pptx` need only Node.js and Chrome, not `npm ci`. `npm run check` and `npm run tex` need Node.js 22.18 or later, as described under Tooling in `theme/REFERENCE.md`. `npm run edit` needs only Node.js 20 or later.
 
-Start Chrome only with the commands above or with `launch()` of `scripts/chrome.mjs`, and end it with the `close()` of the returned browser. Do not run the binary of Chrome yourself, and do not end a Chrome with `kill` or `pkill`. On macOS, a Chrome without the flags of `launch()` copies its app into a temp folder at each start, and this copy is left behind when Chrome is ended by a signal.
+Start Chrome only with the commands above or with `launch()` of `theme/scripts/chrome.mjs`, and end it with the `close()` of the returned browser. Do not run the binary of Chrome yourself, and do not end a Chrome with `kill` or `pkill`. On macOS, a Chrome without the flags of `launch()` copies its app into a temp folder at each start, and this copy is left behind when Chrome is ended by a signal.
 
 ## Before you hand work over
 
@@ -65,7 +64,7 @@ Start Chrome only with the commands above or with `launch()` of `scripts/chrome.
 
 ## Terms
 
-Words with a narrower meaning than usual are defined in `GLOSSARY.md`.
+Words with a narrower meaning than usual are defined in the glossary of Tycho Talk, `https://github.com/beeson-group/tycho/blob/main/talk/GLOSSARY.md`.
 
 ## Skills
 
@@ -74,23 +73,11 @@ Repository skills are kept in `.agents/skills/`. For Claude Code, `.claude/skill
 - When someone asks you for new slides, a new talk, or the conversion of an older deck, follow `.agents/skills/write-slides/SKILL.md`.
 - When someone asks you to tighten, shorten, clean up, polish, fix, or review existing slides, follow `.agents/skills/refine-slides/SKILL.md`.
 
-## Sibling repository
+## Tycho Talk and TyCHO
 
-TyCHO (`https://github.com/beeson-group/tycho.git`) is the group's Python package and browser runtime for astrodynamics visualizations. Its viewer can be put on a slide. Read its `AGENTS.md` before you change it.
+The editor, the theme, and the tooling of a talk are parts of Tycho Talk, which is developed in `talk/` of `https://github.com/beeson-group/tycho.git`. Do not change a file in `theme/`, `brand/`, or `styles/` of a talk, since these folders are replaced at each update of the theme. Read `talk/AGENTS.md` of beeson-group/tycho before you change Tycho Talk.
 
-## Changes to the template
-
-The sections below, and `src/AGENTS.md`, are for changes to the template in beeson-group/tycho-talk, and none of them applies when you write a talk. Read `src/AGENTS.md` before you change `src/`, `theme/beeson.css`, `scripts/`, `test/`, or `.github/`.
-
-## Web app rules of thumb
-
-- Keep `theme/` and `src/editor/` React-free and decoupled from the isolated `app/` workspace so deck bundles stay small and fast on slow machines.
-- Keep `app/` and the rest of this repository free of lab secrets, personal hostnames, and hardcoded user lists. Read deployment values from environment variables or Convex.
-- Keep every resource limit configurable so moving from the 8 GB Air to a 128 GB Mac Studio needs zero code changes. This covers idle project eviction timeout, export concurrency, upload size limit, project size warning, and warm browser tab pool size.
-- Preserve byte-exact saves of `index.html` and never write server metadata, presence data, or agent markers into `index.html` or into exported decks.
-- Require authenticated user identity and project role checks (Owner, Editor, Viewer, or unauthenticated Show link) on every server route and Convex mutation. Admins reach a talk only as its owner or through a share.
-- Keep exported Single Web Pages and Talk Folder zips self-contained with zero network fetches at show time, and load `live-show.js` only when served live by the web app.
-- Keep every dashboard view, sharing control, and editor action usable on phones across Chrome, Firefox, and Safari.
+TyCHO, in the same repository, is the group's Python package and browser runtime for astrodynamics visualizations. Its viewer can be put on a slide.
 
 <!-- shared:begin -->
 ## Issues and branches
