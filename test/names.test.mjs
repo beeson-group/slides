@@ -87,6 +87,7 @@ for (const [name, pattern, now] of OLD) {
   test(`the theme, the editor, and the demo deck do not read or write ${name}, which is ${now}`, () => {
     const hits = FILES.filter((f) => !OTHER[name]?.test(f)).flatMap((f) =>
       read(f)
+        .replace(/(data-encoding="base64">)[A-Za-z0-9+/=]+/g, '$1')
         .split('\n')
         .map((line, i) => [line, i])
         .filter(([line]) => pattern.test(line))
