@@ -5,7 +5,7 @@ description: Use when someone wants existing slides tightened, shortened, cleane
 
 # Refine existing slides
 
-Find the problems by looking at the deck, then fix them with the layout classes. `npm run check` reports the problems listed under [Tooling in `REFERENCE.md`](../../../REFERENCE.md#tooling), but not text that overlaps a figure, the footnote, or the running head.
+Find the problems by looking at the deck, then fix them with the layout classes. `npm run check` reports the problems listed under [Tooling in `REFERENCE.md`](../../../theme/REFERENCE.md#tooling), but not text that overlaps a figure, the footnote, or the running head.
 
 ## Look at the complete slides
 

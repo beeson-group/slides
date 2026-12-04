@@ -31,8 +31,43 @@ jobs:
       - name: Start the edit command, request the deck and the theme from it, and stop it
         run: node .github/serve-check.mjs
 
+  deck:
+    name: deck (${{ matrix.browser }})
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chrome, firefox]
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - run: npm run check
+        if: ${{ matrix.browser == 'chrome' }}
+      - name: Check the deck in Firefox, in a virtual display, since Firefox on Linux draws WebGL in software only in a window
+        run: xvfb-run -a -s "-screen 0 1920x1080x24" npm run check -- --browser firefox --out check/firefox
+        if: ${{ matrix.browser == 'firefox' }}
+      - run: npm run pdf
+        if: ${{ !cancelled() && matrix.browser == 'chrome' }}
+      - run: npm run pptx -- --still
+        if: ${{ !cancelled() && matrix.browser == 'chrome' }}
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: ${{ !cancelled() }}
+        with:
+          name: slides-${{ matrix.browser }}
+          path: |
+            check/**/*.png
+            slides.pdf
+            slides.pptx
+          if-no-files-found: warn
+
   pass:
-    needs: [serve]
+    needs: [serve, deck]
     if: ${{ !cancelled() && github.repository == 'beeson-group/tycho-talk' }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
