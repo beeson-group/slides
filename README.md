@@ -13,19 +13,25 @@ But editing raw HTML sucks.
 So we built our own in-house editor, which combines the best ideas from PowerPoint, Keynote, and Beamer, all in one place.  
 Minus all the bloat.
 
-The slides (and editor) consist of a single [index.html](/index.html) file, which you open with a double click, from any machine (mobile too), without any requirements other than having a browser. They are themed to the [Beeson Group](https://beeson.princeton.edu/)'s colors. 
+The slides (and editor) consist of a single [index.html](/index.html) file, which you open with a double click, from any machine (mobile too), without any requirements other than having a browser. The theme next to it is downloaded once, the first time you run the launcher of your talk (see below). The slides are themed to the [Beeson Group](https://beeson.princeton.edu/)'s colors. 
 
 PRE-RELEASE: The template is currently still in beta. View the most up to date version of the template at [beeson-group.github.io/tycho-talk](https://beeson-group.github.io/tycho-talk/).
 
 ## Using this template
 
 1. From GitHub, click the green 'Use this template' button on the top right corner of this repo's landing page, then 'Create a new repository'. I recommend toggling 'Include all branches' off and naming your repository something like `talk-{name-of-your-talk}`. The name of the repository becomes part of the URL of the slides on GitHub Pages (where your repo's slides are automatically deployed), e.g. `https://{owner}.github.io/talk-{name-of-your-talk}/`, where `{owner}` is your GitHub username.
-2. (Optional) Modify `README.md` of the new repository with information about your talk, overwriting the text you are reading right now.
-3. To create and edit your slides, open `index.html` (at the root of this repository) in your favorite browser. Then, press the `e` key on your keyboard. This will enter editor mode.
+2. In the new repository, go to Settings > Pages and set Source to 'GitHub Actions'. You only do this once. From then on, every push to `main` deploys your slides.
+3. (Optional) Modify `README.md` of the new repository with information about your talk, overwriting the text you are reading right now.
+4. Clone the new repository, and double-click the launcher for your system: `run-macos.command`, `run-windows.cmd`, or `run-linux.sh` (you need [Node.js](https://nodejs.org/) 20 or later). The first run downloads the theme into `theme/`, `brand/`, and `styles/`, and then opens the editor. After that, editing works offline.
+5. To create and edit your slides without the launcher, open `index.html` (at the root of this repository) in your favorite browser. Then, press the `e` key on your keyboard. This will enter editor mode.
 (This appends the text `?edit` to your browser tab's URL bar, e.g. `https://{owner}.github.io/talk-{name-of-your-talk}?edit`. You can reach the editor by typing this out manually too).
-4. When you are happy, click on the save button, which overwrites your repository's local `index.html`. We also support exports to the PDF and PPTX file formats (File > Export To > PDF… while in editor mode).
+6. When you are happy, click on the save button, which overwrites your repository's local `index.html`. We also support exports to PDF (File > Export To > PDF… while in editor mode).
 
-Want to work on the same deck with others, at the same time? Run `npm run edit` in your talk folder (or double-click `Edit.command`, `Edit.cmd`, or `Edit.sh`), press Share, connect to your group's relay, and send the link around. Everyone edits live from their own browser, with no accounts and no paid service, and every edit lands in your local `index.html`. See [The synchronous editor](/REFERENCE.md#the-synchronous-editor) for how it works.
+Want to work on the same deck with others, at the same time? Double-click the launcher in your talk folder, press Share, connect to your group's relay, and send the link around. Everyone edits live from their own browser, with no accounts and no paid service, and every edit lands in your local `index.html`. See [The synchronous editor](https://github.com/beeson-group/tycho/blob/main/talk/REFERENCE.md#the-synchronous-editor) for how it works.
+
+## Updating the theme
+
+Your talk keeps the version of the theme it was made with, written as `themeVersion` in `project.json`, so a new release never changes your slides by surprise. To update, change `themeVersion` to the new version and double-click the launcher again. The theme is downloaded from the releases of [beeson-group/tycho](https://github.com/beeson-group/tycho/releases), and its reference is in `theme/REFERENCE.md`.
 
 ## Editing with agents
 
@@ -52,31 +58,8 @@ You can go back to editor mode any time by pressing `e` while in presentation mo
 
 ## Contributing
 
-If you want to help us with improving this tool, here is how you can get set up:
-
-1. Install [git](https://git-scm.com/downloads), [Node.js](https://nodejs.org/) version 22 or later (which comes with npm), and [Google Chrome](https://www.google.com/chrome/) (used by tests and exports).
-2. Clone the repository, and move into it.
-   ```sh
-   gh repo clone beeson-group/tycho-talk
-   cd tycho-talk
-   ```
-3. Install dependencies. You should run the last command (`npm run build`) again after every change in `src/`.
-   ```sh
-   npm ci && npm run vendor && npm run build
-   ```
-4. Typecheck and the test suite. Name the test files you want to run (the whole suite runs on CI at each push, and locally only with `npm test -- --all`).
-   ```sh
-   npm run typecheck
-   npm test -- test/editor-keys.test.mjs
-   ```
-5. Automated script for taking screenshots of every slide (which your agents can check from the `check/` folder), and export to PDF.
-   ```sh
-   npm run check
-   npm run pdf
-   ```
-
-Before you open a pull request, please also read our group's [contributing guide](https://github.com/beeson-group/.github/blob/main/CONTRIBUTING.md).
+The editor and the theme are developed in [beeson-group/tycho](https://github.com/beeson-group/tycho/tree/main/talk), under `talk/`. If you want to help us with improving this tool, start there.
 
 ## License
 
-The code itself and the `beeson` theme are [AGPL-3.0](/LICENSE), copyright of the Tycho Talk Authors listed in [AUTHORS](/AUTHORS). The slides of a talk made with them are not covered by this license, as written in the exception for talks in [NOTICE](/NOTICE). The Princeton and group logo in `brand/` are trademarks and are NOT COVERED by this license. See [brand/NOTICE.md](/brand/NOTICE.md) for more information.
+The code itself and the `beeson` theme are [AGPL-3.0](/LICENSE), copyright of the Tycho Talk Authors listed in [AUTHORS](/AUTHORS). The slides of a talk made with them are not covered by this license, as written in the exception for talks in [NOTICE](/NOTICE). The Princeton and group logo in `brand/` are trademarks and are NOT COVERED by this license. See `brand/NOTICE.md`, downloaded with the theme, for more information.
